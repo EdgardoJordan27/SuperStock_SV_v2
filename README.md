@@ -11,7 +11,7 @@ Es un proyecto académico de Base de Datos II en la UEES. La primera versión us
 - Ventas que revisan existencias y descuentan inventario. Al anular una venta, el inventario se repone.
 - Reportes de ventas por día, ventas por categoría y productos con pocas existencias.
 - Inicio de sesión con JWT y contraseñas cifradas con BCrypt.
-- Script para respaldar los dos nodos con `nodetool snapshot`.
+- Scripts para respaldar y restaurar los dos nodos con `nodetool`.
 
 ## Permisos
 
@@ -40,6 +40,17 @@ Requiere Docker.
 ```bash
 git clone https://github.com/EdgardoJordan27/SuperStock_SV_v2.git
 cd SuperStock_SV_v2/SuperStockAPI_V2-feature-backup-nodetool
+```
+
+Crear en esa carpeta un archivo `.env` con una clave propia de al menos 32 caracteres. Se usa para firmar los tokens y no se sube al repositorio:
+
+```
+JWTKey=una-clave-propia-de-al-menos-32-caracteres
+```
+
+Después, levantar todo:
+
+```bash
 docker compose up --build
 ```
 
@@ -49,5 +60,4 @@ Al iniciar se crean las tablas y un administrador de demostración, definido en 
 
 ## Limitaciones
 
-- Registrar la venta y descontar el inventario son operaciones separadas. Dos ventas simultáneas del mismo producto podrían dejar mal las existencias.
-- Los scripts de restauración dependen de archivos que no están en este repositorio.
+Registrar la venta y descontar el inventario son operaciones separadas. Dos ventas simultáneas del mismo producto podrían dejar mal las existencias.
