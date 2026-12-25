@@ -44,6 +44,15 @@ if docker ps --format '{{.Names}}' | grep -qx "superstock-api"; then
 fi
 
 for node in "${NODES[@]}"; do
+  if [ ! -f "${DEST_DIR}/${node}.tar.gz" ]; then
+    echo "ERROR: Falta archivo ${DEST_DIR}/${node}.tar.gz" >&2
+    exit 1
+  fi
+done
+
+truncate_tables
+
+for node in "${NODES[@]}"; do
   archive="${DEST_DIR}/${node}.tar.gz"
   if [ ! -f "$archive" ]; then
     echo "ERROR: Falta archivo $archive" >&2

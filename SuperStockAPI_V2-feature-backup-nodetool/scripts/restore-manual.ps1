@@ -20,12 +20,15 @@ if ($ok -notmatch "^[sS]$") { exit }
 
 # Copiar script al contenedor (quitar CRLF de Windows)
 docker cp $ScriptSh cassandra-seed:/tmp/restore-simple.sh
+if ($LASTEXITCODE -ne 0) { throw "Fallo la restauracion. Revise el mensaje de arriba." }
 docker exec cassandra-seed bash -c "tr -d '\r' < /tmp/restore-simple.sh > /tmp/r.sh && bash /tmp/r.sh $Tag"
+if ($LASTEXITCODE -ne 0) { throw "Fallo la restauracion. Revise el mensaje de arriba." }
 
 # Sincronizar el keyspace completo al segundo nodo
 Write-Host ""
 Write-Host "Sincronizando nodo 2 (repair keyspace completo)..."
 docker exec cassandra-seed nodetool repair $Keyspace
+if ($LASTEXITCODE -ne 0) { throw "Fallo la restauracion. Revise el mensaje de arriba." }
 
 Write-Host ""
 Write-Host "Listo. Restaurado completo de la base de datos" -ForegroundColor Green
