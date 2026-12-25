@@ -73,6 +73,7 @@ services:
       - Cassandra__LocalDataCenter=dc1
       - Cassandra__Keyspace=superstock
       - Cassandra__ReplicationFactor=2
+      - JWTKey=${JWTKey}
     networks:
       - cassandra-net
 
